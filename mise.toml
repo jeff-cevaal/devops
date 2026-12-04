@@ -17,7 +17,7 @@ experimental = true
 
 [env]
 APP_REPO = 'devops'
-GITOPS_REPO = 'devops'
+GITOPS_REPO = 'devops-gitops'
 
 [hooks]
 enter = "bash ./scripts/setup_project"
