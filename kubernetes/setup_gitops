@@ -33,5 +33,5 @@ fi
 flux bootstrap git \
   --url=ssh://git@github.com/"$GITUSER"/"$GITOPS_REPO" \
   --branch=main \
-  --private-key-file="$KEY_DIR"/study_app_gitops_deploy_key \
+#  --private-key-file="$KEY_DIR"/study_app_gitops_deploy_key \
   --path=clusters/dev
