@@ -41,3 +41,4 @@ run = "bash ./scripts/setup_deploy_key"
 [tasks.k8s-setup-gitops]
 description = "Set up a cluster configured with GitOps using Flux"
 run = "bash ./kubernetes/setup_cluster_gitops"
+run = "cd ./kubernetes && uv run e2e_test.py"
