@@ -7,6 +7,8 @@ ruff = "latest"
 k3d = "latest"
 kubectl = "latest"
 k9s = "latest"
+gh = "latest"
+flux2 = "latest"
 
 [settings]
 python.uv_venv_auto = true
@@ -14,8 +16,8 @@ idiomatic_version_file_enable_tools = ["python"]
 experimental = true
 
 [env]
-APP_REPO = 'study-app'
-GITOPS_REPO = 'study-app-gitops'
+APP_REPO = 'devops'
+GITOPS_REPO = 'devops-gitops'
 
 [hooks]
 enter = "bash ./scripts/setup_project"
@@ -30,4 +32,13 @@ run = "bash ./kubernetes/setup_cluster_minimal"
 
 [tasks.e2e-test]
 description = "Run end-to-end test on the Kubernetes deployment"
+run = "cd ./kubernetes && uv run e2e_test.py"
+
+[tasks.setup-keys]
+description = "Set up deploy keys for our repo"
+run = "bash ./scripts/setup_deploy_key"
+
+[tasks.k8s-setup-gitops]
+description = "Set up a cluster configured with GitOps using Flux"
+run = "bash ./kubernetes/setup_cluster_gitops"
 run = "cd ./kubernetes && uv run e2e_test.py"
